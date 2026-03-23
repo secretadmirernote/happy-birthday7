@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amelia 💙</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle, #001f3f, #000814);
+    color: white;
+}
+
+/* intro */
+#intro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: #6fdcff;
+    animation: fadeZoom 3s forwards;
+}
+
+@keyframes fadeZoom {
+    0% { opacity: 0; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0; transform: scale(1); }
+}
+
+/* main box */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    opacity: 0;
+    animation: show 2s forwards 2.5s;
+}
+
+@keyframes show {
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+h1 {
+    font-size: 26px;
+    color: #6fdcff;
+}
+
+#msg {
+    font-size: 18px;
+    margin-top: 15px;
+    min-height: 120px;
+}
+
+/* button */
+button {
+    padding: 10px 20px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #4cc9f0, #6fdcff);
+    color: black;
+    font-weight: bold;
+}
+
+/* particles */
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #6fdcff;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- intro -->
+<div id="intro">Amelia 💙</div>
+
+<!-- main -->
+<div class="container">
+    <h1>Happy Birthday Amelia 💙</h1>
+    <p id="msg">Tap below…</p>
+    <button onclick="start()">Open 💙</button>
+    <br>
+    <button id="revealBtn" style="display:none;" onclick="reveal()">Do you know who sent this? 😳</button>
+</div>
+
+<!-- 🎵 MUSIC (IMPORTANT) -->
+<audio id="music" src="song.mp3.mp3" preload="auto"></audio>
+
+<script>
+// particles
+for (let i = 0; i < 50; i++) {
+    let p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = (6 + Math.random() * 6) + "s";
+    document.body.appendChild(p);
+}
+
+// typing text
+let text = "Hey Amelia 😊\n\nAaj ka din special hai 💙\n\nSach bolu… tumhari presence sab kuch thoda better bana deti hai ✨\n\nStay the same… always 🌙\n\nHappy Birthday, Amelia 💙";
+
+function start() {
+    document.getElementById("music").play();
+    typeText(text, 0);
+
+    setTimeout(() => {
+        document.getElementById("revealBtn").style.display = "inline-block";
+    }, 5000);
+}
+
+function typeText(t, i) {
+    if (i < t.length) {
+        document.getElementById("msg").innerHTML += t[i] === "\n" ? "<br>" : t[i];
+        setTimeout(() => typeText(t, i + 1), 35);
+    }
+}
+
+function reveal() {
+    document.getElementById("msg").innerHTML =
+    "It’s me… the one who notices you more than you think 😉💙";
+}
+</script>
+
+</body>
+</html>
